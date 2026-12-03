@@ -1,0 +1,45 @@
+name: Delete Jepsen Images
+
+on:
+  workflow_dispatch:
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  delete-jepsen-images:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Login to Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Delete jepsen-setup Images
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: "jepsen-docker/jepsen-setup"
+          package-type: "container"
+          min-versions-to-keep: 0
+
+      - name: Delete jepsen-node Images
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: "jepsen-docker/jepsen-node"
+          package-type: "container"
+          min-versions-to-keep: 0
+
+      - name: Delete jepsen-control Images
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: "jepsen-docker/jepsen-control"
+          package-type: "container"
+          min-versions-to-keep: 0

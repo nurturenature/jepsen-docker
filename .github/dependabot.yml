@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/jepsen-control"
+      - "/jepsen-node"
+      - "/jepsen-setup"
+    schedule:
+      interval: "weekly"
