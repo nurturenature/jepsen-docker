@@ -45,13 +45,22 @@ jobs:
           echo Tagged docker images:
           docker images
 
-      - name: Push Images
+      - name: Push jepsen-setup Image
+        if: ${{ always() }}
         run: |
           docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-setup
-          docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-node
-          docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-control
 
+      - name: Push jepsen-node Image
+        if: ${{ always() }}
+        run: |
+          docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-node
+
+      - name: Push jepsen-control Image
+        if: ${{ always() }}
+        run: |
+          docker push -q ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}/jepsen-control
       - name: Delete Old jepsen-setup Images
+        if: ${{ always() }}
         uses: actions/delete-package-versions@v5
         with:
           package-name: "jepsen-docker/jepsen-setup"
@@ -59,6 +68,7 @@ jobs:
           delete-only-untagged-versions: "true"
 
       - name: Delete Old jepsen-node Images
+        if: ${{ always() }}
         uses: actions/delete-package-versions@v5
         with:
           package-name: "jepsen-docker/jepsen-node"
@@ -66,6 +76,7 @@ jobs:
           delete-only-untagged-versions: "true"
 
       - name: Delete Old jepsen-control Images
+        if: ${{ always() }}
         uses: actions/delete-package-versions@v5
         with:
           package-name: "jepsen-docker/jepsen-control"
