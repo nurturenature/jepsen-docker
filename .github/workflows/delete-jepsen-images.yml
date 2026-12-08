@@ -24,6 +24,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Delete jepsen-setup Images
+        if: ${{ always() }}
         uses: actions/delete-package-versions@v5
         with:
           package-name: "jepsen-docker/jepsen-setup"
@@ -31,6 +32,7 @@ jobs:
           min-versions-to-keep: 0
 
       - name: Delete jepsen-node Images
+        if: ${{ always() }}
         uses: actions/delete-package-versions@v5
         with:
           package-name: "jepsen-docker/jepsen-node"
@@ -38,6 +40,7 @@ jobs:
           min-versions-to-keep: 0
 
       - name: Delete jepsen-control Images
+        if: ${{ always() }}
         uses: actions/delete-package-versions@v5
         with:
           package-name: "jepsen-docker/jepsen-control"
