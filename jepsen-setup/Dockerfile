@@ -30,4 +30,9 @@ RUN apt-get -qy update && \
 ADD ./jepsen-setup.sh /usr/local/bin/jepsen-setup.sh
 RUN chmod +x /usr/local/bin/jepsen-setup.sh
 
+# mark the version of Jepsen installed in this image
+ARG JEPSEN_VERSION=0.3.16
+RUN mkdir -p /opt/jepsen
+RUN echo "${JEPSEN_VERSION}" > /opt/jepsen/VERSION
+
 CMD ["/usr/local/bin/boot-debian-base"]

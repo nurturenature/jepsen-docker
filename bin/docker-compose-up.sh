@@ -4,6 +4,7 @@ set -e
 # use docker-build.sh built local images,
 # or GitHub Container Registry images:
 #   - export JEPSEN_REGISTRY="ghcr.io/nurturenature/jepsen-docker/"
+#   - export JEPSEN_VERSION="0.3.16"
 
 docker compose \
        -f ../jepsen-compose.yaml \

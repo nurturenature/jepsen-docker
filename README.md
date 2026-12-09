@@ -29,6 +29,7 @@ Images can be built locally, or images are published:
 
   ```bash
   export JEPSEN_REGISTRY="ghcr.io/nurturenature/jepsen-docker/"
+  export JEPSEN_VERSION="0.3.16"
   ```
 
 ----
@@ -38,6 +39,7 @@ Images can be built locally, or images are published:
 ```bash
 # use published Jepsen images from the registry
 export JEPSEN_REGISTRY="ghcr.io/nurturenature/jepsen-docker/"
+export JEPSEN_VERSION="0.3.16"
 
 # docker shell scripts
 cd bin
@@ -62,6 +64,7 @@ cd bin
 ```bash
 # not using published Jepsen images from the registry
 unset JEPSEN_REGISTRY
+unset JEPSEN_VERSION
 
 # docker shell scripts
 cd bin
@@ -89,8 +92,9 @@ cd bin
 # Jepsen Control + MyDB node
 
 ARG JEPSEN_REGISTRY
+ARG JEPSEN_VERSION
 
-FROM ${JEPSEN_REGISTRY:-}jepsen-control
+FROM ${JEPSEN_REGISTRY:-}jepsen-control:${JEPSEN_VERSION}
 
 WORKDIR /jepsen
 RUN git clone -b main --depth 1 --single-branch https://github.com/me/MyDB.git
@@ -106,8 +110,9 @@ RUN lein deps
 # Jepsen Database + MyClient node
 
 ARG JEPSEN_REGISTRY
+ARG JEPSEN_VERSION
 
-FROM ${JEPSEN_REGISTRY:-}jepsen-node
+FROM ${JEPSEN_REGISTRY:-}jepsen-node:${JEPSEN_VERSION}
 
 WORKDIR /jepsen
 RUN git clone -b main --depth 1 --single-branch https://github.com/me/MyClient.git

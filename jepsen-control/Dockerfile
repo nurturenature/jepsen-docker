@@ -59,4 +59,9 @@ RUN systemctl enable jepsen-setup.service
 ADD ./bashrc /root/.bashrc
 RUN dos2unix /root/.bashrc
 
+# mark the version of Jepsen installed in this image
+ARG JEPSEN_VERSION=0.3.16
+RUN mkdir -p /opt/jepsen
+RUN echo "${JEPSEN_VERSION}" > /opt/jepsen/VERSION
+
 ENTRYPOINT [ "/usr/local/bin/boot-debian-base" ]
